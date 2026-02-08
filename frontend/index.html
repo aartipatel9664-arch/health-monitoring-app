@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Monitoring Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2C8.27 2 2 8.27 2 16s6.27 14 14 14 14-6.27 14-14S23.73 2 16 2zm0 26c-6.63 0-12-5.37-12-12s5.37-12 12-12 12 5.37 12 12-5.37 12-12 12z" fill="#00B4A6"/>
+                    <path d="M16 7c-4.97 0-9 4.03-9 9h2c0-3.87 3.13-7 7-7s7 3.13 7 7c0 1.95-.79 3.71-2.07 4.99l1.41 1.41C22.36 20.16 23 18.2 23 16c0-3.87-3.13-7-7-7z" fill="#00E5CC"/>
+                </svg>
+                Health Monitor Pro
+            </div>
+            <div class="navbar-menu">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#vitals" class="nav-link">Vitals</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#recommendations" class="nav-link">Recommendations</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Your Personal AI Health Dashboard</h1>
+            <p class="header-subtitle">Real-time monitoring, AI insights, and wellness tracking</p>
+            <div class="header-controls">
+                <button class="btn btn-primary" id="startMonitoring">Start Monitoring</button>
+                <button class="btn btn-secondary" id="refreshData">Refresh Data</button>
+            </div>
+        </header>
+
+        <!-- Health Score Section -->
+        <section id="dashboard" class="section">
+            <h2 class="section-title">Health Score Dashboard</h2>
+            <div class="health-score-container">
+                <div class="health-score-card">
+                    <div class="health-score-circle">
+                        <svg width="200" height="200" class="progress-ring-svg">
+                            <circle class="progress-ring-background" cx="100" cy="100" r="90"/>
+                            <circle class="progress-ring" id="progressRing" cx="100" cy="100" r="90" style="stroke-dasharray: 565; stroke-dashoffset: 565;"/>
+                        </svg>
+                        <div class="health-score-display">
+                            <span class="health-score-value" id="healthScore">--</span>
+                            <span class="health-score-label">/100</span>
+                        </div>
+                    </div>
+                    <div class="health-status">
+                        <p class="status-label">Overall Health</p>
+                        <p class="status-message" id="statusMessage">Loading...</p>
+                        <div class="status-indicators">
+                            <span class="indicator" id="statusIndicator">●</span>
+                            <span class="indicator-text" id="indicatorText">Initializing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card stat-excellent">
+                        <div class="stat-value" id="statExcellent">0</div>
+                        <div class="stat-label">Excellent</div>
+                    </div>
+                    <div class="stat-card stat-good">
+                        <div class="stat-value" id="statGood">0</div>
+                        <div class="stat-label">Good</div>
+                    </div>
+                    <div class="stat-card stat-fair">
+                        <div class="stat-value" id="statFair">0</div>
+                        <div class="stat-label">Fair</div>
+                    </div>
+                    <div class="stat-card stat-warning">
+                        <div class="stat-value" id="statWarning">0</div>
+                        <div class="stat-label">Warning</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-Time Vitals Section -->
+        <section id="vitals" class="section">
+            <h2 class="section-title">Real-Time Vital Signs Monitoring</h2>
+            <div class="vitals-grid">
+                <div class="vital-card">
+                    <div class="vital-icon heart-rate">❤️</div>
+                    <div class="vital-content">
+                        <p class="vital-label">Heart Rate</p>
+                        <p class="vital-value" id="heartRate">-- bpm</p>
+                        <p class="vital-status" id="heartRateStatus">Normal</p>
+                        <div class="vital-bar">
+                            <div class="vital-bar-fill" id="heartRateBar" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vital-card">
+                    <div class="vital-icon blood-pressure">🩸</div>
+                    <div class="vital-content">
+                        <p class="vital-label">Blood Pressure</p>
+                        <p class="vital-value" id="bloodPressure">-- / --</p>
+                        <p class="vital-status" id="bpStatus">Normal</p>
+                        <div class="vital-bar">
+                            <div class="vital-bar-fill" id="bpBar" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vital-card">
+                    <div class="vital-icon oxygen">🫁</div>
+                    <div class="vital-content">
+                        <p class="vital-label">Blood Oxygen</p>
+                        <p class="vital-value" id="bloodOxygen">-- %</p>
+                        <p class="vital-status" id="o2Status">Normal</p>
+                        <div class="vital-bar">
+                            <div class="vital-bar-fill" id="o2Bar" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vital-card">
+                    <div class="vital-icon temperature">🌡️</div>
+                    <div class="vital-content">
+                        <p class="vital-label">Temperature</p>
+                        <p class="vital-value" id="temperature">-- °C</p>
+                        <p class="vital-status" id="tempStatus">Normal</p>
+                        <div class="vital-bar">
+                            <div class="vital-bar-fill" id="tempBar" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vital Signs Chart -->
+            <div class="chart-container">
+                <h3>Vital Signs Trend (Last 12 Hours)</h3>
+                <canvas id="vitalsChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Data Compression Metrics -->
+        <section id="compression" class="section">
+            <h2 class="section-title">Medical Data Compression Metrics</h2>
+            <div class="compression-container">
+                <div class="compression-card">
+                    <h3>Patient Records Compression</h3>
+                    <div class="compression-metric">
+                        <div class="metric-row">
+                            <span class="metric-label">Original Size</span>
+                            <span class="metric-value" id="originalSize">2.5 MB</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Compressed Size</span>
+                            <span class="metric-value" id="compressedSize">845 KB</span>
+                        </div>
+                        <div class="metric-row highlight">
+                            <span class="metric-label">Compression Ratio</span>
+                            <span class="metric-value" id="compressionRatio">66%</span>
+                        </div>
+                    </div>
+                    <div class="compression-bar-container">
+                        <div class="compression-bar">
+                            <div class="compression-bar-original" style="width: 100%"></div>
+                            <div class="compression-bar-compressed" style="width: 34%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compression-card">
+                    <h3>Data Transmission Stats</h3>
+                    <canvas id="compressionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Recommendations Section -->
+        <section id="recommendations" class="section">
+            <h2 class="section-title">AI-Powered Health Recommendations</h2>
+            <div class="recommendations-container">
+                <div id="recommendationsList" class="recommendations-list">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellness Trends Analytics -->
+        <section id="analytics" class="section">
+            <h2 class="section-title">Wellness Trends & Analytics</h2>
+            <div class="analytics-container">
+                <div class="chart-box">
+                    <h3>Weekly Health Score Trend</h3>
+                    <canvas id="weeklyTrendChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Activity Distribution</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Sleep Pattern Analysis</h3>
+                    <canvas id="sleepChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Calorie Burn Trend</h3>
+                    <canvas id="calorieChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Metrics -->
+        <section id="performance" class="section">
+            <h2 class="section-title">Cost & Performance Optimization</h2>
+            <div class="performance-container">
+                <div class="performance-card">
+                    <h3>System Performance</h3>
+                    <div class="performance-metric">
+                        <div class="metric-item">
+                            <span class="metric-name">API Response Time</span>
+                            <span class="metric-value">127 ms</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Data Processing Speed</span>
+                            <span class="metric-value">895 MB/s</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Cache Hit Rate</span>
+                            <span class="metric-value">92.5%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Uptime</span>
+                            <span class="metric-value">99.97%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <h3>Cost Analysis</h3>
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span class="cost-label">Cloud Storage</span>
+                            <span class="cost-value">$12.50</span>
+                            <span class="cost-percentage">35%</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label">Processing Power</span>
+                            <span class="cost-value">$18.75</span>
+                            <span class="cost-percentage">52%</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label">Bandwidth</span>
+                            <span class="cost-value">$3.85</span>
+                            <span class="cost-percentage">11%</span>
+                        </div>
+                        <div class="cost-item total">
+                            <span class="cost-label">Monthly Total</span>
+                            <span class="cost-value">$35.10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <h3>Resource Utilization</h3>
+                    <canvas id="resourceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Health Monitor Pro. Advanced AI-Powered Health Monitoring System.</p>
+            <p>Built with ❤️ for optimal health management</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/mock-data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/vitals-monitor.js"></script>
+    <script src="js/recommendations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,943 @@
+/* ====================================
+   Health Monitoring Dashboard Styles
+   ==================================== */
+
+/* Color Palette - Light Blue & Green Theme */
+:root {
+    --primary-blue: #00B4A6;
+    --primary-green: #00E5CC;
+    --light-blue: #E0F7F6;
+    --light-green: #E8F8F6;
+    --dark-blue: #0A5C5A;
+    --accent-orange: #FF9500;
+    --accent-red: #FF6B6B;
+    --accent-yellow: #FFD93D;
+    --text-dark: #1A3A3A;
+    --text-light: #6B8A8A;
+    --bg-light: #F5FFFE;
+    --bg-white: #FFFFFF;
+    --border-light: #D0E8E6;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ====================================
+   Global Styles
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ====================================
+   Navigation Bar
+   ==================================== */
+
+.navbar {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo-icon {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* ====================================
+   Container & Layout
+   ==================================== */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.section {
+    background: var(--bg-white);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--primary-green);
+    display: inline-block;
+}
+
+/* ====================================
+   Header Section
+   ==================================== */
+
+.header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-radius: 1.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+}
+
+.header-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ====================================
+   Buttons
+   ==================================== */
+
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--accent-orange);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 149, 0, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ====================================
+   Health Score Dashboard
+   ==================================== */
+
+.health-score-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.health-score-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.health-score-circle {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    flex-shrink: 0;
+}
+
+.progress-ring-svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.progress-ring-background {
+    fill: none;
+    stroke: var(--light-blue);
+    stroke-width: 8;
+}
+
+.progress-ring {
+    fill: none;
+    stroke: url(#gradientGreen);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 180, 166, 0.3));
+}
+
+.health-score-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.health-score-value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.health-score-label {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.health-status {
+    flex: 1;
+}
+
+.status-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.status-message {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin-bottom: 1rem;
+}
+
+.status-indicators {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.indicator {
+    font-size: 1.5rem;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+.indicator.excellent {
+    color: var(--success);
+}
+
+.indicator.good {
+    color: var(--accent-yellow);
+}
+
+.indicator.warning {
+    color: var(--warning);
+}
+
+.indicator.danger {
+    color: var(--danger);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.indicator-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ====================================
+   Quick Stats
+   ==================================== */
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.stat-excellent {
+    background: linear-gradient(135deg, var(--success) 0%, #34D399 100%);
+}
+
+.stat-good {
+    background: linear-gradient(135deg, var(--accent-yellow) 0%, #FCD34D 100%);
+}
+
+.stat-fair {
+    background: linear-gradient(135deg, var(--warning) 0%, #FBBF24 100%);
+}
+
+.stat-warning {
+    background: linear-gradient(135deg, var(--danger) 0%, #F87171 100%);
+}
+
+.stat-value {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 0.95;
+}
+
+/* ====================================
+   Responsive Grid
+   ==================================== */
+
+@media (max-width: 1024px) {
+    .health-score-container {
+        grid-template-columns: 1fr;
+    }
+
+    .health-score-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ====================================
+   Real-Time Vitals Section
+   ==================================== */
+
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.vital-card {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border: 2px solid var(--border-light);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    display: flex;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.vital-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 180, 166, 0.15);
+    border-color: var(--primary-green);
+}
+
+.vital-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.vital-content {
+    flex: 1;
+}
+
+.vital-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.vital-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 0.25rem;
+}
+
+.vital-status {
+    font-size: 0.9rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.vital-bar {
+    height: 6px;
+    background: rgba(0, 180, 166, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.vital-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ====================================
+   Charts Section
+   ==================================== */
+
+.chart-container {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    margin-top: 2.5rem;
+    border: 2px solid var(--border-light);
+}
+
+.chart-container h3 {
+    color: var(--dark-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+}
+
+/* ====================================
+   Data Compression Metrics
+   ==================================== */
+
+.compression-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.compression-card {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border: 2px solid var(--border-light);
+    border-radius: 1.25rem;
+    padding: 2rem;
+}
+
+.compression-card h3 {
+    color: var(--dark-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.compression-metric {
+    margin-bottom: 1.5rem;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.metric-row.highlight {
+    background: rgba(0, 229, 204, 0.1);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: none;
+    margin-top: 0.5rem;
+}
+
+.metric-label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.metric-value {
+    color: var(--primary-green);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.compression-bar-container {
+    margin-top: 1.5rem;
+}
+
+.compression-bar {
+    height: 30px;
+    background: var(--bg-light);
+    border-radius: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--border-light);
+}
+
+.compression-bar-original {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    border-radius: 0.3rem;
+}
+
+.compression-bar-compressed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(255, 149, 0, 0.6);
+    border-radius: 0.3rem;
+}
+
+/* ====================================
+   Recommendations Section
+   ==================================== */
+
+.recommendations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.recommendation-item {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border-left: 4px solid var(--primary-green);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    transition: all 0.3s ease;
+}
+
+.recommendation-item:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.recommendation-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.recommendation-icon {
+    font-size: 2rem;
+}
+
+.recommendation-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+.recommendation-text {
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+}
+
+.recommendation-priority {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.priority-high {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--danger);
+}
+
+.priority-medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning);
+}
+
+.priority-low {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success);
+}
+
+/* ====================================
+   Analytics Section
+   ==================================== */
+
+.analytics-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.chart-box {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border: 2px solid var(--border-light);
+    border-radius: 1.25rem;
+    padding: 2rem;
+}
+
+.chart-box h3 {
+    color: var(--dark-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.chart-box canvas {
+    max-height: 300px;
+}
+
+/* ====================================
+   Performance Section
+   ==================================== */
+
+.performance-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.performance-card {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-green) 100%);
+    border: 2px solid var(--border-light);
+    border-radius: 1.25rem;
+    padding: 2rem;
+}
+
+.performance-card h3 {
+    color: var(--dark-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.performance-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.metric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 0.5rem;
+    border-left: 3px solid var(--primary-green);
+}
+
+.metric-name {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.metric-value {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* ====================================
+   Cost Breakdown
+   ==================================== */
+
+.cost-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cost-item.total {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    color: white;
+    font-weight: 700;
+    border: none;
+    margin-top: 1rem;
+}
+
+.cost-label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.cost-item.total .cost-label {
+    color: white;
+}
+
+.cost-value {
+    color: var(--primary-green);
+    font-weight: 700;
+}
+
+.cost-item.total .cost-value {
+    color: white;
+}
+
+.cost-percentage {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.cost-item.total .cost-percentage {
+    display: none;
+}
+
+/* ====================================
+   Footer
+   ==================================== */
+
+.footer {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    margin-top: 3rem;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+}
+
+/* ====================================
+   Responsive Design
+   ==================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .header {
+        padding: 2rem 1rem;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .navbar-container {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .navbar-menu {
+        gap: 1rem;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .health-score-circle {
+        width: 160px;
+        height: 160px;
+    }
+
+    .health-score-value {
+        font-size: 2.2rem;
+    }
+
+    .vitals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-container,
+    .compression-container,
+    .performance-container {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendations-list {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .navbar-menu {
+        gap: 0.5rem;
+    }
+
+    .header-controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .health-score-container {
+        gap: 1rem;
+    }
+}
+
+/* ====================================
+   Utility Classes
+   ==================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mt {
+    margin-top: 1rem;
+}
+
+.mb {
+    margin-bottom: 1rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ====================================
+   Loading Animation
+   ==================================== */
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    animation: spin 1s linear infinite;
+}
+
+/* ====================================
+   Print Styles
+   ==================================== */
+
+@media print {
+    .navbar,
+    .header-controls,
+    .btn {
+        display: none;
+    }
+
+    .section {
+        page-break-inside: avoid;
+    }
+}
